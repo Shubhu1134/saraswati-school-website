@@ -6,6 +6,11 @@ const whatsappNumber = "919575032969";
 const displayPhone = "+91 95750 32969";
 const schoolLocation = "सुहाव, पथरिया, दमोह, मध्य प्रदेश - 470666";
 const schoolTime = "सुबह 10:00 बजे से शाम 4:00 बजे तक";
+const publicUrl = process.env.PUBLIC_URL || "";
+
+function assetPath(fileName) {
+  return `${publicUrl}/assets/${fileName}`;
+}
 
 const heroHighlights = [
   "हिंदी माध्यम में कक्षा 1 से 8 तक अध्ययन",
@@ -72,32 +77,32 @@ const facilities = [
 
 const galleryMoments = [
   {
-    src: "/assets/preyer.jpeg",
+    src: assetPath("preyer.jpeg"),
     alt: "विद्यालय की प्रार्थना सभा",
     title: "प्रार्थना और दिन की शुरुआत",
   },
   {
-    src: "/assets/students.jpeg",
+    src: assetPath("students.jpeg"),
     alt: "विद्यालय के छात्र",
     title: "उत्साही विद्यार्थी जीवन",
   },
   {
-    src: "/assets/student1.jpeg",
+    src: assetPath("student1.jpeg"),
     alt: "कक्षा गतिविधि में छात्र",
     title: "सीखने का आत्मविश्वास",
   },
   {
-    src: "/assets/student2.jpeg",
+    src: assetPath("student2.jpeg"),
     alt: "विद्यालय गतिविधि में छात्र",
     title: "दैनिक सहभागिता",
   },
   {
-    src: "/assets/student3.jpeg",
+    src: assetPath("student3.jpeg"),
     alt: "विद्यालय के बच्चों का दृश्य",
     title: "बाल विकास पर ध्यान",
   },
   {
-    src: "/assets/teachers.jpeg",
+    src: assetPath("teachers.jpeg"),
     alt: "विद्यालय के शिक्षकगण",
     title: "मार्गदर्शक शिक्षक",
   },
@@ -105,17 +110,17 @@ const galleryMoments = [
 
 const facultyShowcase = [
   {
-    src: "/assets/facukty.jpeg",
+    src: assetPath("facukty.jpeg"),
     alt: "विद्यालय के स्टाफ का समूह",
     title: "सहयोगी शिक्षण टीम",
   },
   {
-    src: "/assets/teacher2.jpeg",
+    src: assetPath("teacher2.jpeg"),
     alt: "विद्यालय के शिक्षक",
     title: "समर्पित मार्गदर्शन",
   },
   {
-    src: "/assets/teaqchers.jpeg",
+    src: assetPath("teaqchers.jpeg"),
     alt: "विद्यालय के शिक्षकों की तस्वीर",
     title: "विद्यालय परिवार",
   },
@@ -123,12 +128,12 @@ const facultyShowcase = [
 
 const noticeBoard = [
   {
-    src: "/assets/memo1.jpeg",
+    src: assetPath("memo1.jpeg"),
     alt: "विद्यालय सूचना पत्र",
     title: "सूचना और संदेश",
   },
   {
-    src: "/assets/memo2.jpeg",
+    src: assetPath("memo2.jpeg"),
     alt: "विद्यालय का नोटिस",
     title: "अभिभावक हेतु अपडेट",
   },
@@ -256,7 +261,7 @@ function App() {
 
           <div className="hero-visual">
             <article className="hero-image-card hero-image-main">
-              <img src="/assets/preyer.jpeg" alt="विद्यालय की प्रार्थना सभा" />
+              <img src={assetPath("preyer.jpeg")} alt="विद्यालय की प्रार्थना सभा" />
               <div className="image-overlay">
                 <p>प्रार्थना सभा</p>
                 <span>दिन की शुरुआत संस्कार और अनुशासन के साथ</span>
@@ -265,13 +270,13 @@ function App() {
 
             <div className="hero-image-stack">
               <article className="hero-image-card">
-                <img src="/assets/students.jpeg" alt="विद्यालय के विद्यार्थी" />
+                <img src={assetPath("students.jpeg")} alt="विद्यालय के विद्यार्थी" />
                 <div className="image-overlay compact">
                   <p>विद्यार्थी जीवन</p>
                 </div>
               </article>
               <article className="hero-image-card">
-                <img src="/assets/teachers.jpeg" alt="विद्यालय के शिक्षकगण" />
+                <img src={assetPath("teachers.jpeg")} alt="विद्यालय के शिक्षकगण" />
                 <div className="image-overlay compact">
                   <p>समर्पित शिक्षकगण</p>
                 </div>
