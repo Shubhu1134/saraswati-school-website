@@ -1,8 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+test("renders school heading and WhatsApp enquiry action", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(
+    screen.getByRole("heading", { name: "सरस्वती शिशु मंदिर सुहावे" })
+  ).toBeInTheDocument();
+
+  expect(
+    screen.getAllByRole("link", { name: /whatsapp/i }).length
+  ).toBeGreaterThan(0);
 });

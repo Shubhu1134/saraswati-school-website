@@ -1,592 +1,569 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import "./App.css";
 
-const SchoolWebsite = () => {
-  const [activeSection, setActiveSection] = useState("home");
+const schoolName = "सरस्वती शिशु मंदिर सुहावे";
+const whatsappNumber = "919575032969";
+const displayPhone = "+91 95750 32969";
+const schoolLocation = "सुहाव, पथरिया, दमोह, मध्य प्रदेश - 470666";
+const schoolTime = "सुबह 10:00 बजे से शाम 4:00 बजे तक";
 
-  // Header Component
-  const Header = () => {
-    return (
-      <header
-        style={{
-          background: "#2c3e50",
-          color: "white",
-          padding: "1rem 0",
-          position: "fixed",
-          width: "100%",
-          top: 0,
-          zIndex: 1000,
-          boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-        }}
-      >
-        <div
-          style={{
-            maxWidth: "1200px",
-            margin: "0 auto",
-            padding: "0 20px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-          }}
-        >
-          <div>
-            <h1
-              style={{ fontSize: "1.8rem", marginBottom: "0.2rem", margin: 0 }}
+const heroHighlights = [
+  "हिंदी माध्यम में कक्षा 1 से 8 तक अध्ययन",
+  "संस्कार, प्रार्थना और अनुशासन आधारित वातावरण",
+  "अभिभावकों के लिए सीधी WhatsApp enquiry सुविधा",
+];
+
+const quickFacts = [
+  { value: "1 से 8", label: "उपलब्ध कक्षाएं" },
+  { value: "हिंदी", label: "शिक्षण माध्यम" },
+  { value: "10 से 4", label: "विद्यालय समय" },
+  { value: "पथरिया", label: "विकासखंड" },
+  { value: "470666", label: "पिन कोड" },
+];
+
+const values = [
+  {
+    title: "भाषा से जुड़ी शिक्षा",
+    description:
+      "हिंदी माध्यम के कारण बच्चों को विषयों की समझ अपनी भाषा में मजबूत होती है और सीखना अधिक सहज बनता है।",
+  },
+  {
+    title: "संस्कार के साथ दिनचर्या",
+    description:
+      "प्रार्थना, अनुशासन, समूह गतिविधियां और दैनिक अभ्यास बच्चों में आत्मविश्वास और जिम्मेदारी विकसित करते हैं।",
+  },
+  {
+    title: "अभिभावक सहयोग",
+    description:
+      "प्रवेश, समय, कक्षाओं और विद्यालय भ्रमण के लिए कॉल और WhatsApp दोनों से सीधे संपर्क की सुविधा।",
+  },
+];
+
+const academicJourney = [
+  {
+    title: "कक्षा 1 से 3",
+    description:
+      "भाषा, पठन, लिखावट, गणित और बुनियादी समझ पर केंद्रित शुरुआती शिक्षा।",
+  },
+  {
+    title: "कक्षा 4 से 5",
+    description:
+      "नियमित अभ्यास, पाठ की समझ, लेखन क्षमता और कक्षा अनुशासन के साथ मजबूत आधार।",
+  },
+  {
+    title: "कक्षा 6 से 8",
+    description:
+      "उच्च प्राथमिक स्तर पर विषय समझ, परीक्षा तैयारी और अगले चरण के लिए आत्मविश्वासपूर्ण तैयारी।",
+  },
+];
+
+const admissionsSteps = [
+  "पहले WhatsApp या फोन पर पूछताछ करें।",
+  "विद्यालय आकर परिसर, कक्षाएं और वातावरण देखें।",
+  "आवश्यक दस्तावेजों के साथ प्रवेश प्रक्रिया पूरी करें।",
+];
+
+const facilities = [
+  "अनुभवी शिक्षकगण",
+  "प्रार्थना सभा और मूल्य-आधारित वातावरण",
+  "साफ-सुथरा परिसर और अनुशासित कक्षाएं",
+  "अभिभावकों के लिए आसान संपर्क सुविधा",
+];
+
+const galleryMoments = [
+  {
+    src: "/assets/preyer.jpeg",
+    alt: "विद्यालय की प्रार्थना सभा",
+    title: "प्रार्थना और दिन की शुरुआत",
+  },
+  {
+    src: "/assets/students.jpeg",
+    alt: "विद्यालय के छात्र",
+    title: "उत्साही विद्यार्थी जीवन",
+  },
+  {
+    src: "/assets/student1.jpeg",
+    alt: "कक्षा गतिविधि में छात्र",
+    title: "सीखने का आत्मविश्वास",
+  },
+  {
+    src: "/assets/student2.jpeg",
+    alt: "विद्यालय गतिविधि में छात्र",
+    title: "दैनिक सहभागिता",
+  },
+  {
+    src: "/assets/student3.jpeg",
+    alt: "विद्यालय के बच्चों का दृश्य",
+    title: "बाल विकास पर ध्यान",
+  },
+  {
+    src: "/assets/teachers.jpeg",
+    alt: "विद्यालय के शिक्षकगण",
+    title: "मार्गदर्शक शिक्षक",
+  },
+];
+
+const facultyShowcase = [
+  {
+    src: "/assets/facukty.jpeg",
+    alt: "विद्यालय के स्टाफ का समूह",
+    title: "सहयोगी शिक्षण टीम",
+  },
+  {
+    src: "/assets/teacher2.jpeg",
+    alt: "विद्यालय के शिक्षक",
+    title: "समर्पित मार्गदर्शन",
+  },
+  {
+    src: "/assets/teaqchers.jpeg",
+    alt: "विद्यालय के शिक्षकों की तस्वीर",
+    title: "विद्यालय परिवार",
+  },
+];
+
+const noticeBoard = [
+  {
+    src: "/assets/memo1.jpeg",
+    alt: "विद्यालय सूचना पत्र",
+    title: "सूचना और संदेश",
+  },
+  {
+    src: "/assets/memo2.jpeg",
+    alt: "विद्यालय का नोटिस",
+    title: "अभिभावक हेतु अपडेट",
+  },
+];
+
+function createWhatsAppLink(message) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+function App() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    interest: "",
+    message: "",
+  });
+
+  const defaultMessage = useMemo(
+    () =>
+      [
+        `नमस्ते, मैं ${schoolName} के बारे में जानकारी चाहता/चाहती हूं।`,
+        "कृपया प्रवेश प्रक्रिया, उपलब्ध कक्षाएं और विद्यालय समय की जानकारी साझा करें।",
+      ].join("\n"),
+    []
+  );
+
+  const handleInputChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleEnquirySubmit = (event) => {
+    event.preventDefault();
+
+    const lines = [
+      "नमस्ते, मैं विद्यालय के बारे में जानकारी चाहता/चाहती हूं।",
+      `नाम: ${formData.name || "साझा नहीं किया"}`,
+      `फोन: ${formData.phone || "साझा नहीं किया"}`,
+      `रुचि: ${formData.interest || "सामान्य पूछताछ"}`,
+      `संदेश: ${formData.message || "कृपया प्रवेश प्रक्रिया की जानकारी साझा करें।"}`,
+    ];
+
+    window.open(
+      createWhatsAppLink(lines.join("\n")),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#main-content">
+        सीधे मुख्य सामग्री पर जाएं
+      </a>
+
+      <header className="site-header">
+        <div className="top-strip">
+          <p>हिंदी माध्यम विद्यालय | पथरिया, दमोह</p>
+          <div className="top-strip-links">
+            <a href={`tel:${displayPhone.replace(/\s+/g, "")}`}>{displayPhone}</a>
+            <a
+              href={createWhatsAppLink(defaultMessage)}
+              target="_blank"
+              rel="noreferrer"
             >
-              सरस्वती शिशु मंदिर सुहावे
-            </h1>
-            <p style={{ fontSize: "0.9rem", color: "#bdc3c7", margin: 0 }}>
-              पथरिया | ज्ञान का केंद्र
-            </p>
+              WhatsApp enquiry
+            </a>
           </div>
-          <nav>
-            <ul
-              style={{
-                display: "flex",
-                listStyle: "none",
-                gap: "2rem",
-                margin: 0,
-                padding: 0,
-                flexWrap: "wrap",
-              }}
-            >
-              {[
-                { id: "home", label: "मुख्य पृष्ठ" },
-                { id: "about", label: "हमारे बारे में" },
-                { id: "academics", label: "शैक्षणिक" },
-                { id: "contact", label: "संपर्क" },
-              ].map((item) => (
-                <li key={item.id}>
-                  <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActiveSection(item.id);
-                    }}
-                    style={{
-                      color: activeSection === item.id ? "#3498db" : "white",
-                      textDecoration: "none",
-                      fontWeight: "500",
-                      transition: "color 0.3s ease",
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+        </div>
+
+        <div className="nav-shell">
+          <div className="brand-block">
+            <p className="brand-kicker">ज्ञान | संस्कार | अनुशासन</p>
+            <h1>{schoolName}</h1>
+            <p className="brand-subline">सुहाव, पथरिया, दमोह</p>
+          </div>
+
+          <nav aria-label="मुख्य नेविगेशन">
+            <a href="#about">परिचय</a>
+            <a href="#academics">शैक्षणिक</a>
+            <a href="#gallery">विद्यालय जीवन</a>
+            <a href="#contact">संपर्क</a>
           </nav>
         </div>
       </header>
-    );
-  };
 
-  // Hero Section
-  const Hero = () => (
-    <section
-      style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-        color: "white",
-        textAlign: "center",
-        padding: "150px 20px 100px",
-        marginTop: "80px",
-      }}
-    >
-      <div>
-        <h2
-          style={{
-            fontSize: "2.5rem",
-            marginBottom: "1rem",
-            fontWeight: "600",
-          }}
-        >
-          सरस्वती शिशु मंदिर सुहावे में आपका स्वागत है
-        </h2>
-        <p style={{ fontSize: "1.3rem", marginBottom: "2rem", opacity: 0.9 }}>
-          संस्कार और शिक्षा का संगम | पथरिया
-        </p>
-        <button
-          style={{
-            background: "#e74c3c",
-            color: "white",
-            padding: "15px 30px",
-            fontSize: "1.1rem",
-            border: "none",
-            borderRadius: "50px",
-            cursor: "pointer",
-            fontWeight: "600",
-            transition: "all 0.3s ease",
-          }}
-          onMouseOver={(e) => (e.target.style.background = "#c0392b")}
-          onMouseOut={(e) => (e.target.style.background = "#e74c3c")}
-        >
-          और जानें
-        </button>
-      </div>
-    </section>
-  );
-
-  // About Section
-  const About = () => (
-    <section style={{ padding: "80px 20px", background: "#f8f9fa" }}>
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "2.5rem",
-            marginBottom: "3rem",
-            color: "#2c3e50",
-          }}
-        >
-          हमारे विद्यालय के बारे में
-        </h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: window.innerWidth > 768 ? "2fr 1fr" : "1fr",
-            gap: "4rem",
-            alignItems: "center",
-          }}
-        >
-          <div>
-            <p
-              style={{
-                fontSize: "1.1rem",
-                marginBottom: "2rem",
-                color: "#555",
-                lineHeight: "1.8",
-              }}
-            >
-              सरस्वती शिशु मंदिर सुहावे, पथरिया की स्थापना 1985 में हुई थी।
-              हमारा विद्यालय भारतीय संस्कृति और आधुनिक शिक्षा के मिश्रण से
-              बच्चों का सर्वांगीण विकास करता है। यहाँ विद्यार्थी न केवल शिक्षा
-              प्राप्त करते हैं बल्कि संस्कारवान नागरिक भी बनते हैं।
+      <main id="main-content">
+        <section className="hero-section">
+          <div className="hero-copy">
+            <p className="section-kicker">हिंदी माध्यम शिक्षा का विश्वास</p>
+            <h2>
+              संस्कार, सरल शिक्षा और विद्यालय जीवन की असली झलक अब आपकी स्क्रीन
+              पर।
+            </h2>
+            <p className="hero-text">
+              {schoolName} का यह नया homepage अब विद्यालय की वास्तविक छवि,
+              प्रार्थना, विद्यार्थियों, शिक्षकगण और अभिभावक संपर्क को एक ही
+              जगह पर लेकर आता है। यहां कक्षा 1 से 8 तक हिंदी माध्यम में अध्ययन
+              उपलब्ध है।
             </p>
-            <ul style={{ listStyle: "none", padding: 0 }}>
-              {[
-                "✓ अनुभवी और समर्पित शिक्षकगण",
-                "✓ आधुनिक सुविधाएं और तकनीक",
-                "✓ संस्कार आधारित शिक्षा",
-                "✓ व्यक्तित्व विकास पर केंद्रित",
-              ].map((item, index) => (
-                <li
-                  key={index}
-                  style={{
-                    padding: "0.5rem 0",
-                    fontSize: "1.1rem",
-                    color: "#27ae60",
-                    fontWeight: "500",
-                  }}
-                >
-                  {item}
-                </li>
+
+            <div className="hero-actions">
+              <a
+                className="primary-button"
+                href={createWhatsAppLink(defaultMessage)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp पर पूछताछ करें
+              </a>
+              <a
+                className="secondary-button"
+                href={`tel:${displayPhone.replace(/\s+/g, "")}`}
+              >
+                अभी कॉल करें
+              </a>
+            </div>
+
+            <ul className="highlight-list" aria-label="विद्यालय की मुख्य विशेषताएं">
+              {heroHighlights.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
-          <div style={{ display: "grid", gap: "2rem" }}>
-            {[
-              { number: "500+", label: "विद्यार्थी" },
-              { number: "30+", label: "शिक्षकगण" },
-              { number: "35+", label: "वर्षों का अनुभव" },
-            ].map((stat, index) => (
-              <div
-                key={index}
-                style={{
-                  textAlign: "center",
-                  padding: "2rem",
-                  background: "white",
-                  borderRadius: "10px",
-                  boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
-                }}
-              >
-                <h3
-                  style={{
-                    fontSize: "2.5rem",
-                    color: "#3498db",
-                    marginBottom: "0.5rem",
-                  }}
-                >
-                  {stat.number}
-                </h3>
-                <p
-                  style={{
-                    fontSize: "1.1rem",
-                    color: "#666",
-                    fontWeight: "500",
-                  }}
-                >
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 
-  // Academics Section
-  const Academics = () => {
-    const programs = [
-      {
-        title: "प्राथमिक शिक्षा",
-        description: "कक्षा 1-5 तक बुनियादी शिक्षा और संस्कार",
-        features: [
-          "खेल-खेल में सीखना",
-          "रचनात्मक गतिविधियां",
-          "चरित्र निर्माण",
-        ],
-      },
-      {
-        title: "माध्यमिक शिक्षा",
-        description: "कक्षा 6-10 तक बोर्ड परीक्षा की तैयारी",
-        features: ["CBSE पाठ्यक्रम", "विज्ञान प्रयोगशाला", "कंप्यूटर शिक्षा"],
-      },
-      {
-        title: "उच्च माध्यमिक",
-        description: "कक्षा 11-12 विज्ञान, वाणिज्य और कला संकाय",
-        features: ["करियर मार्गदर्शन", "कॉलेज की तैयारी", "कौशल विकास"],
-      },
-    ];
-
-    return (
-      <section style={{ padding: "80px 20px", background: "white" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <h2
-            style={{
-              textAlign: "center",
-              fontSize: "2.5rem",
-              marginBottom: "3rem",
-              color: "#2c3e50",
-            }}
-          >
-            शैक्षणिक कार्यक्रम
-          </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns:
-                window.innerWidth > 768
-                  ? "repeat(auto-fit, minmax(350px, 1fr))"
-                  : "1fr",
-              gap: "2rem",
-            }}
-          >
-            {programs.map((program, index) => (
-              <div
-                key={index}
-                style={{
-                  background: "#f8f9fa",
-                  padding: "2rem",
-                  borderRadius: "10px",
-                  borderLeft: "5px solid #3498db",
-                  transition: "transform 0.3s ease",
-                  cursor: "pointer",
-                }}
-                onMouseOver={(e) =>
-                  (e.currentTarget.style.transform = "translateY(-5px)")
-                }
-                onMouseOut={(e) =>
-                  (e.currentTarget.style.transform = "translateY(0)")
-                }
-              >
-                <h3
-                  style={{
-                    color: "#2c3e50",
-                    marginBottom: "1rem",
-                    fontSize: "1.5rem",
-                  }}
-                >
-                  {program.title}
-                </h3>
-                <p
-                  style={{
-                    color: "#666",
-                    marginBottom: "1.5rem",
-                    lineHeight: "1.6",
-                  }}
-                >
-                  {program.description}
-                </p>
-                <ul style={{ listStyle: "none", padding: 0 }}>
-                  {program.features.map((feature, i) => (
-                    <li
-                      key={i}
-                      style={{
-                        padding: "0.3rem 0",
-                        color: "#555",
-                        position: "relative",
-                        paddingLeft: "1.5rem",
-                      }}
-                    >
-                      <span
-                        style={{
-                          position: "absolute",
-                          left: 0,
-                          color: "#3498db",
-                          fontWeight: "bold",
-                        }}
-                      >
-                        •
-                      </span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+          <div className="hero-visual">
+            <article className="hero-image-card hero-image-main">
+              <img src="/assets/preyer.jpeg" alt="विद्यालय की प्रार्थना सभा" />
+              <div className="image-overlay">
+                <p>प्रार्थना सभा</p>
+                <span>दिन की शुरुआत संस्कार और अनुशासन के साथ</span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  };
+            </article>
 
-  // Contact Section
-  const Contact = () => (
-    <section style={{ padding: "80px 20px", background: "#f8f9fa" }}>
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "2.5rem",
-            marginBottom: "3rem",
-            color: "#2c3e50",
-          }}
-        >
-          संपर्क करें
-        </h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: window.innerWidth > 768 ? "1fr 1fr" : "1fr",
-            gap: "4rem",
-          }}
-        >
-          <div style={{ display: "grid", gap: "2rem" }}>
-            {[
-              {
-                title: "पता",
-                content: "सरस्वती शिशु मंदिर सुहावे\nपथरिया, मध्य प्रदेश",
-              },
-              { title: "फोन", content: "+91 95750 32969" },
-              { title: "ईमेल", content: "shubhu1134@gmail.com" },
-              {
-                title: "कार्यालय समय",
-                content: "सोमवार - शुक्रवार: सुबह 8:00 - शाम 4:00",
-              },
-            ].map((item, index) => (
-              <div key={index}>
-                <h4
-                  style={{
-                    color: "#2c3e50",
-                    marginBottom: "0.5rem",
-                    fontSize: "1.2rem",
-                  }}
-                >
-                  {item.title}
-                </h4>
-                <p
-                  style={{
-                    color: "#666",
-                    lineHeight: "1.6",
-                    whiteSpace: "pre-line",
-                  }}
-                >
-                  {item.content}
-                </p>
-              </div>
-            ))}
-          </div>
-          <div
-            style={{
-              background: "white",
-              padding: "2rem",
-              borderRadius: "10px",
-              boxShadow: "0 5px 15px rgba(0,0,0,0.1)",
-            }}
-          >
-            <h4
-              style={{
-                color: "#2c3e50",
-                marginBottom: "1.5rem",
-                fontSize: "1.3rem",
-              }}
-            >
-              हमें संदेश भेजें
-            </h4>
-            <div
-              style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-            >
-              <input
-                type="text"
-                placeholder="आपका नाम"
-                style={{
-                  padding: "1rem",
-                  border: "2px solid #e0e0e0",
-                  borderRadius: "5px",
-                  fontSize: "1rem",
-                }}
-              />
-              <input
-                type="email"
-                placeholder="आपका ईमेल"
-                style={{
-                  padding: "1rem",
-                  border: "2px solid #e0e0e0",
-                  borderRadius: "5px",
-                  fontSize: "1rem",
-                }}
-              />
-              <input
-                type="text"
-                placeholder="विषय"
-                style={{
-                  padding: "1rem",
-                  border: "2px solid #e0e0e0",
-                  borderRadius: "5px",
-                  fontSize: "1rem",
-                }}
-              />
-              <textarea
-                placeholder="आपका संदेश"
-                rows="5"
-                style={{
-                  padding: "1rem",
-                  border: "2px solid #e0e0e0",
-                  borderRadius: "5px",
-                  fontSize: "1rem",
-                  fontFamily: "inherit",
-                  resize: "vertical",
-                }}
-              ></textarea>
-              <button
-                style={{
-                  background: "#3498db",
-                  color: "white",
-                  padding: "1rem 2rem",
-                  border: "none",
-                  borderRadius: "5px",
-                  cursor: "pointer",
-                  fontSize: "1rem",
-                  fontWeight: "600",
-                  transition: "background 0.3s ease",
-                }}
-                onMouseOver={(e) => (e.target.style.background = "#2980b9")}
-                onMouseOut={(e) => (e.target.style.background = "#3498db")}
-              >
-                संदेश भेजें
-              </button>
+            <div className="hero-image-stack">
+              <article className="hero-image-card">
+                <img src="/assets/students.jpeg" alt="विद्यालय के विद्यार्थी" />
+                <div className="image-overlay compact">
+                  <p>विद्यार्थी जीवन</p>
+                </div>
+              </article>
+              <article className="hero-image-card">
+                <img src="/assets/teachers.jpeg" alt="विद्यालय के शिक्षकगण" />
+                <div className="image-overlay compact">
+                  <p>समर्पित शिक्षकगण</p>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
 
-  // Footer
-  const Footer = () => (
-    <footer
-      style={{
-        background: "#2c3e50",
-        color: "white",
-        padding: "3rem 20px 1rem",
-      }}
-    >
-      <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns:
-              window.innerWidth > 768
-                ? "repeat(auto-fit, minmax(250px, 1fr))"
-                : "1fr",
-            gap: "2rem",
-            marginBottom: "2rem",
-          }}
-        >
-          <div>
-            <h4 style={{ marginBottom: "1rem", color: "#3498db" }}>
-              सरस्वती शिशु मंदिर सुहावे
-            </h4>
+        <section className="facts-strip" aria-label="विद्यालय के मुख्य तथ्य">
+          {quickFacts.map((fact) => (
+            <article key={fact.label}>
+              <strong>{fact.value}</strong>
+              <span>{fact.label}</span>
+            </article>
+          ))}
+        </section>
+
+        <section className="content-section about-section" id="about">
+          <div className="section-heading">
+            <p className="section-kicker">विद्यालय परिचय</p>
+            <h2>यह वेबसाइट अब विद्यालय के असली वातावरण और हिंदी माध्यम पहचान को सामने लाती है।</h2>
             <p>
-              शिक्षा और संस्कार के लिए प्रतिबद्ध। पथरिया की गौरवशाली परंपरा।
+              एक परिवार जब पहली बार स्कूल की वेबसाइट देखता है, तो उसे भवन से
+              ज्यादा वातावरण, शिक्षक, दिनचर्या और संपर्क की स्पष्टता चाहिए।
+              इसलिए इस नए UI में हमने वास्तविक school images, parent-friendly
+              navigation और साफ Hindi-first content को प्राथमिकता दी है।
             </p>
           </div>
-          <div>
-            <h4 style={{ marginBottom: "1rem", color: "#3498db" }}>
-              त्वरित लिंक
-            </h4>
-            <ul style={{ listStyle: "none", padding: 0 }}>
-              {[
-                { id: "home", label: "मुख्य पृष्ठ" },
-                { id: "about", label: "हमारे बारे में" },
-                { id: "academics", label: "शैक्षणिक" },
-                { id: "contact", label: "संपर्क" },
-              ].map((item) => (
-                <li key={item.id} style={{ padding: "0.3rem 0" }}>
-                  <a
-                    href="#"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setActiveSection(item.id);
-                    }}
-                    style={{
-                      color: "#bdc3c7",
-                      textDecoration: "none",
-                      transition: "color 0.3s ease",
-                    }}
-                    onMouseOver={(e) => (e.target.style.color = "white")}
-                    onMouseOut={(e) => (e.target.style.color = "#bdc3c7")}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 style={{ marginBottom: "1rem", color: "#3498db" }}>
-              संपर्क जानकारी
-            </h4>
-            <p style={{ marginBottom: "0.5rem" }}>📞 +91 95750 32969</p>
-            <p style={{ marginBottom: "0.5rem" }}>✉️ shubhu1134@gmail.com</p>
-            <p>📍 पथरिया, मध्य प्रदेश</p>
-          </div>
-        </div>
-        <div
-          style={{
-            textAlign: "center",
-            paddingTop: "2rem",
-            borderTop: "1px solid #34495e",
-            color: "#bdc3c7",
-          }}
-        >
-          <p>
-            &copy; 2024 सरस्वती शिशु मंदिर सुहावे, पथरिया। सभी अधिकार सुरक्षित।
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
 
-  return (
-    <div
-      style={{
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        lineHeight: "1.6",
-        color: "#333",
-        margin: 0,
-        padding: 0,
-      }}
-    >
-      <Header />
-      {activeSection === "home" && <Hero />}
-      {activeSection === "about" && <About />}
-      {activeSection === "academics" && <Academics />}
-      {activeSection === "contact" && <Contact />}
-      <Footer />
+          <div className="values-layout">
+            <div className="values-grid">
+              {values.map((item) => (
+                <article key={item.title} className="feature-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+
+            <aside className="info-panel">
+              <p className="panel-label">त्वरित जानकारी</p>
+              <h3>अभिभावकों के लिए जरूरी बातें</h3>
+              <div className="panel-grid">
+                <div>
+                  <span>कक्षाएं</span>
+                  <strong>कक्षा 1 से 8 तक</strong>
+                </div>
+                <div>
+                  <span>समय</span>
+                  <strong>{schoolTime}</strong>
+                </div>
+                <div>
+                  <span>स्थान</span>
+                  <strong>{schoolLocation}</strong>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="content-section warm-section" id="academics">
+          <div className="split-layout">
+            <div>
+              <p className="section-kicker">शैक्षणिक यात्रा</p>
+              <h2>हिंदी माध्यम के अनुरूप सीखने का क्रम, बच्चों की उम्र और स्तर के साथ।</h2>
+              <p className="section-body">
+                विद्यालय में अध्ययन का फोकस भाषा समझ, नियमित अभ्यास, आत्मविश्वास,
+                प्रार्थना और अनुशासन के संतुलन पर रखा गया है ताकि बच्चे अपने
+                स्तर के अनुसार आगे बढ़ें।
+              </p>
+
+              <ul className="bullet-list">
+                {facilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="program-stack">
+              {academicJourney.map((program) => (
+                <article key={program.title} className="program-card">
+                  <h3>{program.title}</h3>
+                  <p>{program.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section" id="gallery">
+          <div className="section-heading">
+            <p className="section-kicker">विद्यालय जीवन</p>
+            <h2>प्रार्थना, कक्षा, विद्यार्थी और शिक्षकगण की वास्तविक झलकियां।</h2>
+            <p>
+              आपने जो images जोड़ी हैं, उन्हें अब layout का मुख्य हिस्सा बनाया गया
+              है ताकि परिवारों को विद्यालय का वास्तविक माहौल दिखाई दे।
+            </p>
+          </div>
+
+          <div className="gallery-grid">
+            {galleryMoments.map((item) => (
+              <article key={item.src} className="gallery-card">
+                <img src={item.src} alt={item.alt} />
+                <div className="gallery-caption">
+                  <h3>{item.title}</h3>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section warm-section">
+          <div className="section-heading">
+            <p className="section-kicker">शिक्षक और वातावरण</p>
+            <h2>विद्यालय परिवार की उपस्थिति अब वेबसाइट की पहचान का हिस्सा है।</h2>
+          </div>
+
+          <div className="faculty-layout">
+            <div className="faculty-grid">
+              {facultyShowcase.map((item) => (
+                <article key={item.src} className="faculty-card">
+                  <img src={item.src} alt={item.alt} />
+                  <div className="faculty-copy">
+                    <h3>{item.title}</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="text-panel">
+              <p className="panel-label">हमारी प्राथमिकता</p>
+              <h3>छोटे शहर के परिवारों के लिए भरोसा सबसे महत्वपूर्ण है।</h3>
+              <p>
+                इसलिए UI को इस तरह बदला गया है कि website में वास्तविक school
+                photos, faculty presence, Hindi content और सीधे action buttons
+                सबसे पहले दिखें।
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section notice-section">
+          <div className="section-heading">
+            <p className="section-kicker">प्रवेश और सूचना</p>
+            <h2>अब school notices और अभिभावक संवाद को भी layout में जगह दी गई है।</h2>
+          </div>
+
+          <div className="notice-layout">
+            <div className="timeline-list">
+              <h3>प्रवेश प्रक्रिया</h3>
+              <ol>
+                {admissionsSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="memo-grid">
+              {noticeBoard.map((item) => (
+                <article key={item.src} className="memo-card">
+                  <img src={item.src} alt={item.alt} />
+                  <div className="memo-caption">
+                    <p>{item.title}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section contact-section" id="contact">
+          <div className="contact-panel">
+            <div className="section-heading left-aligned">
+              <p className="section-kicker">संपर्क करें</p>
+              <h2>प्रवेश, समय या विद्यालय भ्रमण के लिए सीधे हमसे जुड़ें।</h2>
+              <p>
+                यदि आप अपने बच्चे के लिए हिंदी माध्यम विद्यालय खोज रहे हैं, तो
+                WhatsApp enquiry सबसे तेज तरीका है। चाहें तो सीधे फोन पर भी बात
+                कर सकते हैं।
+              </p>
+            </div>
+
+            <div className="contact-actions">
+              <a
+                className="primary-button"
+                href={createWhatsAppLink(defaultMessage)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp चैट खोलें
+              </a>
+              <a
+                className="secondary-button secondary-dark"
+                href={`tel:${displayPhone.replace(/\s+/g, "")}`}
+              >
+                {displayPhone}
+              </a>
+            </div>
+
+            <div className="contact-meta">
+              <div>
+                <span>पता</span>
+                <strong>{schoolLocation}</strong>
+              </div>
+              <div>
+                <span>विद्यालय समय</span>
+                <strong>{schoolTime}</strong>
+              </div>
+              <div>
+                <span>ईमेल</span>
+                <strong>shubhu1134@gmail.com</strong>
+              </div>
+            </div>
+          </div>
+
+          <form className="enquiry-form" onSubmit={handleEnquirySubmit}>
+            <h3>WhatsApp enquiry भेजें</h3>
+
+            <label htmlFor="name">अभिभावक का नाम</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleInputChange}
+              placeholder="अपना नाम लिखें"
+            />
+
+            <label htmlFor="phone">मोबाइल नंबर</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              value={formData.phone}
+              onChange={handleInputChange}
+              placeholder="जैसे 9876543210"
+            />
+
+            <label htmlFor="interest">आप किस बारे में पूछना चाहते हैं?</label>
+            <input
+              id="interest"
+              name="interest"
+              type="text"
+              value={formData.interest}
+              onChange={handleInputChange}
+              placeholder="प्रवेश, कक्षा, समय, विद्यालय भ्रमण"
+            />
+
+            <label htmlFor="message">संदेश</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              value={formData.message}
+              onChange={handleInputChange}
+              placeholder="अपनी पूछताछ लिखें"
+            />
+
+            <button type="submit" className="primary-button full-width-button">
+              WhatsApp पर संदेश भेजें
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div>
+          <p className="brand-kicker">सरस्वती शिशु मंदिर सुहावे</p>
+          <h3>हिंदी माध्यम शिक्षा, संस्कार और अभिभावक विश्वास के लिए समर्पित।</h3>
+        </div>
+        <div className="footer-links">
+          <a href="#about">परिचय</a>
+          <a href="#academics">शैक्षणिक</a>
+          <a href="#gallery">विद्यालय जीवन</a>
+          <a href="#contact">संपर्क</a>
+        </div>
+        <p className="footer-note">
+          &copy; 2026 {schoolName}, सुहाव, पथरिया, दमोह। सभी अधिकार सुरक्षित।
+        </p>
+      </footer>
+
+      <a
+        className="floating-whatsapp"
+        href={createWhatsAppLink(defaultMessage)}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="WhatsApp पर पूछताछ करें"
+      >
+        WhatsApp Enquiry
+      </a>
     </div>
   );
-};
+}
 
-export default SchoolWebsite;
+export default App;
