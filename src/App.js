@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
 const schoolName = "सरस्वती शिशु मंदिर सुहावे";
@@ -8,98 +8,100 @@ const schoolLocation = "सुहाव, पथरिया, दमोह, म�
 const schoolTime = "सुबह 10:00 बजे से शाम 4:00 बजे तक";
 const publicUrl = process.env.PUBLIC_URL || "";
 
+const navigationItems = [
+  { id: "home", label: "होम" },
+  { id: "about", label: "परिचय" },
+  { id: "academics", label: "शैक्षणिक" },
+  { id: "gallery", label: "विद्यालय जीवन" },
+  { id: "contact", label: "संपर्क" },
+];
+
 function assetPath(fileName) {
   return `${publicUrl}/assets/${fileName}`;
 }
 
 const heroHighlights = [
-  "हिंदी माध्यम में कक्षा 1 से 8 तक अध्ययन",
-  "संस्कार, प्रार्थना और अनुशासन आधारित वातावरण",
-  "अभिभावकों के लिए सीधी WhatsApp enquiry सुविधा",
+  "कक्षा 1 से 8 तक अध्ययन",
+  "हिंदी माध्यम शिक्षा",
+  "सीधी WhatsApp enquiry",
 ];
 
 const quickFacts = [
-  { value: "1 से 8", label: "उपलब्ध कक्षाएं" },
-  { value: "हिंदी", label: "शिक्षण माध्यम" },
-  { value: "10 से 4", label: "विद्यालय समय" },
+  { value: "1 से 8", label: "कक्षाएं" },
+  { value: "हिंदी", label: "माध्यम" },
+  { value: "10 से 4", label: "समय" },
   { value: "पथरिया", label: "विकासखंड" },
   { value: "470666", label: "पिन कोड" },
 ];
 
 const values = [
   {
-    title: "भाषा से जुड़ी शिक्षा",
-    description:
-      "हिंदी माध्यम के कारण बच्चों को विषयों की समझ अपनी भाषा में मजबूत होती है और सीखना अधिक सहज बनता है।",
+    title: "अपनी भाषा में मजबूत आधार",
+    description: "हिंदी माध्यम में सीखना बच्चों के लिए अधिक सहज और स्पष्ट बनता है।",
   },
   {
-    title: "संस्कार के साथ दिनचर्या",
-    description:
-      "प्रार्थना, अनुशासन, समूह गतिविधियां और दैनिक अभ्यास बच्चों में आत्मविश्वास और जिम्मेदारी विकसित करते हैं।",
+    title: "अनुशासन और संस्कार",
+    description: "प्रार्थना, दिनचर्या और समूह गतिविधियां बच्चों में आत्मविश्वास बढ़ाती हैं।",
   },
   {
-    title: "अभिभावक सहयोग",
-    description:
-      "प्रवेश, समय, कक्षाओं और विद्यालय भ्रमण के लिए कॉल और WhatsApp दोनों से सीधे संपर्क की सुविधा।",
+    title: "अभिभावकों से सीधा संवाद",
+    description: "प्रवेश और जानकारी के लिए कॉल और WhatsApp दोनों उपलब्ध हैं।",
   },
 ];
 
 const academicJourney = [
   {
     title: "कक्षा 1 से 3",
-    description:
-      "भाषा, पठन, लिखावट, गणित और बुनियादी समझ पर केंद्रित शुरुआती शिक्षा।",
+    description: "भाषा, पठन, लिखावट और गणित की बुनियादी समझ पर ध्यान।",
   },
   {
     title: "कक्षा 4 से 5",
-    description:
-      "नियमित अभ्यास, पाठ की समझ, लेखन क्षमता और कक्षा अनुशासन के साथ मजबूत आधार।",
+    description: "अभ्यास, विषय समझ और अनुशासित अध्ययन की मजबूत प्रगति।",
   },
   {
     title: "कक्षा 6 से 8",
-    description:
-      "उच्च प्राथमिक स्तर पर विषय समझ, परीक्षा तैयारी और अगले चरण के लिए आत्मविश्वासपूर्ण तैयारी।",
+    description: "उच्च प्राथमिक स्तर पर समझ, तैयारी और आत्मविश्वास का विकास।",
   },
 ];
 
 const admissionsSteps = [
-  "पहले WhatsApp या फोन पर पूछताछ करें।",
-  "विद्यालय आकर परिसर, कक्षाएं और वातावरण देखें।",
-  "आवश्यक दस्तावेजों के साथ प्रवेश प्रक्रिया पूरी करें।",
+  "WhatsApp या फोन पर पूछताछ करें।",
+  "विद्यालय आकर वातावरण और कक्षाएं देखें।",
+  "आवश्यक दस्तावेजों के साथ प्रवेश पूरा करें।",
 ];
 
 const facilities = [
   "अनुभवी शिक्षकगण",
-  "प्रार्थना सभा और मूल्य-आधारित वातावरण",
-  "साफ-सुथरा परिसर और अनुशासित कक्षाएं",
-  "अभिभावकों के लिए आसान संपर्क सुविधा",
+  "प्रार्थना सभा और मूल्य आधारित वातावरण",
+  "साफ और अनुशासित कक्षाएं",
+  "अभिभावकों के लिए आसान संपर्क",
 ];
 
 const galleryMoments = [
   {
     src: assetPath("preyer.jpeg"),
-    alt: "विद्यालय की प्रार्थना सभा",
-    title: "प्रार्थना और दिन की शुरुआत",
+    alt: "विद्यालय की प्रार्थना सभा का दृश्य",
+    title: "प्रार्थना सभा",
   },
   {
     src: assetPath("students.jpeg"),
-    alt: "विद्यालय के छात्र",
-    title: "उत्साही विद्यार्थी जीवन",
+    alt: "विद्यालय परिसर में छात्र",
+    title: "विद्यार्थी जीवन",
   },
   {
     src: assetPath("student1.jpeg"),
-    alt: "कक्षा गतिविधि में छात्र",
+    alt: "कक्षा गतिविधि में शामिल छात्र",
     title: "सीखने का आत्मविश्वास",
   },
   {
     src: assetPath("student2.jpeg"),
-    alt: "विद्यालय गतिविधि में छात्र",
+    alt: "विद्यालय गतिविधि में भाग लेते विद्यार्थी",
     title: "दैनिक सहभागिता",
   },
   {
     src: assetPath("student3.jpeg"),
-    alt: "विद्यालय के बच्चों का दृश्य",
-    title: "बाल विकास पर ध्यान",
+    alt: "विद्यालय के बच्चों का समूह",
+    title: "बाल विकास",
   },
   {
     src: assetPath("teachers.jpeg"),
@@ -121,7 +123,7 @@ const facultyShowcase = [
   },
   {
     src: assetPath("teaqchers.jpeg"),
-    alt: "विद्यालय के शिक्षकों की तस्वीर",
+    alt: "विद्यालय परिवार के सदस्य",
     title: "विद्यालय परिवार",
   },
 ];
@@ -130,12 +132,12 @@ const noticeBoard = [
   {
     src: assetPath("memo1.jpeg"),
     alt: "विद्यालय सूचना पत्र",
-    title: "सूचना और संदेश",
+    title: "सूचना पत्र",
   },
   {
     src: assetPath("memo2.jpeg"),
-    alt: "विद्यालय का नोटिस",
-    title: "अभिभावक हेतु अपडेट",
+    alt: "अभिभावकों के लिए विद्यालय नोटिस",
+    title: "अभिभावक अपडेट",
   },
 ];
 
@@ -150,15 +152,70 @@ function App() {
     interest: "",
     message: "",
   });
+  const [activeSection, setActiveSection] = useState("home");
+  const [isCompactHeader, setIsCompactHeader] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const defaultMessage = useMemo(
     () =>
       [
         `नमस्ते, मैं ${schoolName} के बारे में जानकारी चाहता/चाहती हूं।`,
-        "कृपया प्रवेश प्रक्रिया, उपलब्ध कक्षाएं और विद्यालय समय की जानकारी साझा करें।",
+        "कृपया प्रवेश प्रक्रिया, उपलब्ध कक्षाएं और विद्यालय समय बताएं।",
       ].join("\n"),
     []
   );
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsCompactHeader(window.scrollY > 24);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = navigationItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+
+    if (!sections.length) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+        if (visibleEntry?.target?.id) {
+          setActiveSection(visibleEntry.target.id);
+        }
+      },
+      {
+        rootMargin: "-30% 0px -45% 0px",
+        threshold: [0.2, 0.35, 0.55],
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 820) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -183,15 +240,22 @@ function App() {
     );
   };
 
+  const handleNavClick = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
         सीधे मुख्य सामग्री पर जाएं
       </a>
 
-      <header className="site-header">
+      <header className={`site-header ${isCompactHeader ? "is-compact" : ""}`}>
         <div className="top-strip">
-          <p>हिंदी माध्यम विद्यालय | पथरिया, दमोह</p>
+          <p>
+            <span className="top-strip-badge">हिंदी माध्यम</span>
+            पथरिया, दमोह
+          </p>
           <div className="top-strip-links">
             <a href={`tel:${displayPhone.replace(/\s+/g, "")}`}>{displayPhone}</a>
             <a
@@ -199,7 +263,7 @@ function App() {
               target="_blank"
               rel="noreferrer"
             >
-              WhatsApp enquiry
+              प्रवेश पूछताछ
             </a>
           </div>
         </div>
@@ -211,28 +275,54 @@ function App() {
             <p className="brand-subline">सुहाव, पथरिया, दमोह</p>
           </div>
 
-          <nav aria-label="मुख्य नेविगेशन">
-            <a href="#about">परिचय</a>
-            <a href="#academics">शैक्षणिक</a>
-            <a href="#gallery">विद्यालय जीवन</a>
-            <a href="#contact">संपर्क</a>
-          </nav>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={isMenuOpen}
+            aria-label="मेनू खोलें"
+            onClick={() => setIsMenuOpen((current) => !current)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <div className={`nav-group ${isMenuOpen ? "is-open" : ""}`}>
+            <nav aria-label="मुख्य नेविगेशन">
+              {navigationItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={activeSection === item.id ? "is-active" : ""}
+                  aria-current={activeSection === item.id ? "page" : undefined}
+                  onClick={handleNavClick}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <a
+              className="nav-cta"
+              href={createWhatsAppLink(defaultMessage)}
+              target="_blank"
+              rel="noreferrer"
+              onClick={handleNavClick}
+            >
+              WhatsApp
+            </a>
+          </div>
         </div>
       </header>
 
       <main id="main-content">
-        <section className="hero-section">
+        <section className="hero-section" id="home">
           <div className="hero-copy">
             <p className="section-kicker">हिंदी माध्यम शिक्षा का विश्वास</p>
-            <h2>
-              संस्कार, सरल शिक्षा और विद्यालय जीवन की असली झलक अब आपकी स्क्रीन
-              पर।
-            </h2>
+            <h2>सरल शिक्षा, संस्कार और सच्चा विद्यालय वातावरण।</h2>
             <p className="hero-text">
-              {schoolName} का यह नया homepage अब विद्यालय की वास्तविक छवि,
-              प्रार्थना, विद्यार्थियों, शिक्षकगण और अभिभावक संपर्क को एक ही
-              जगह पर लेकर आता है। यहां कक्षा 1 से 8 तक हिंदी माध्यम में अध्ययन
-              उपलब्ध है।
+              कक्षा 1 से 8 तक हिंदी माध्यम शिक्षा, अनुशासित दिनचर्या और
+              अभिभावकों के लिए सीधा संपर्क।
             </p>
 
             <div className="hero-actions">
@@ -242,7 +332,7 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp पर पूछताछ करें
+                प्रवेश पूछताछ
               </a>
               <a
                 className="secondary-button"
@@ -261,7 +351,12 @@ function App() {
 
           <div className="hero-visual">
             <article className="hero-image-card hero-image-main">
-              <img src={assetPath("preyer.jpeg")} alt="विद्यालय की प्रार्थना सभा" />
+              <img
+                src={assetPath("preyer.jpeg")}
+                alt="विद्यालय की प्रार्थना सभा का दृश्य"
+                fetchPriority="high"
+                decoding="async"
+              />
               <div className="image-overlay">
                 <p>प्रार्थना सभा</p>
                 <span>दिन की शुरुआत संस्कार और अनुशासन के साथ</span>
@@ -270,13 +365,21 @@ function App() {
 
             <div className="hero-image-stack">
               <article className="hero-image-card">
-                <img src={assetPath("students.jpeg")} alt="विद्यालय के विद्यार्थी" />
+                <img
+                  src={assetPath("students.jpeg")}
+                  alt="विद्यालय के विद्यार्थी"
+                  decoding="async"
+                />
                 <div className="image-overlay compact">
                   <p>विद्यार्थी जीवन</p>
                 </div>
               </article>
               <article className="hero-image-card">
-                <img src={assetPath("teachers.jpeg")} alt="विद्यालय के शिक्षकगण" />
+                <img
+                  src={assetPath("teachers.jpeg")}
+                  alt="विद्यालय के शिक्षकगण"
+                  decoding="async"
+                />
                 <div className="image-overlay compact">
                   <p>समर्पित शिक्षकगण</p>
                 </div>
@@ -297,12 +400,10 @@ function App() {
         <section className="content-section about-section" id="about">
           <div className="section-heading">
             <p className="section-kicker">विद्यालय परिचय</p>
-            <h2>यह वेबसाइट अब विद्यालय के असली वातावरण और हिंदी माध्यम पहचान को सामने लाती है।</h2>
+            <h2>भाषा, संस्कार और भरोसे को केंद्र में रखकर बनाया गया विद्यालय वातावरण।</h2>
             <p>
-              एक परिवार जब पहली बार स्कूल की वेबसाइट देखता है, तो उसे भवन से
-              ज्यादा वातावरण, शिक्षक, दिनचर्या और संपर्क की स्पष्टता चाहिए।
-              इसलिए इस नए UI में हमने वास्तविक school images, parent-friendly
-              navigation और साफ Hindi-first content को प्राथमिकता दी है।
+              यहां परिवारों को पहली नजर में यही दिखाई देता है कि विद्यालय कैसे
+              पढ़ाता है, कैसे संवाद करता है और किस वातावरण में बच्चे बढ़ते हैं।
             </p>
           </div>
 
@@ -341,11 +442,10 @@ function App() {
           <div className="split-layout">
             <div>
               <p className="section-kicker">शैक्षणिक यात्रा</p>
-              <h2>हिंदी माध्यम के अनुरूप सीखने का क्रम, बच्चों की उम्र और स्तर के साथ।</h2>
+              <h2>स्तर के अनुसार सीखना, अभ्यास और आत्मविश्वास।</h2>
               <p className="section-body">
-                विद्यालय में अध्ययन का फोकस भाषा समझ, नियमित अभ्यास, आत्मविश्वास,
-                प्रार्थना और अनुशासन के संतुलन पर रखा गया है ताकि बच्चे अपने
-                स्तर के अनुसार आगे बढ़ें।
+                भाषा समझ, नियमित अभ्यास और अनुशासित दिनचर्या पर आधारित स्पष्ट
+                शैक्षणिक क्रम।
               </p>
 
               <ul className="bullet-list">
@@ -369,17 +469,19 @@ function App() {
         <section className="content-section" id="gallery">
           <div className="section-heading">
             <p className="section-kicker">विद्यालय जीवन</p>
-            <h2>प्रार्थना, कक्षा, विद्यार्थी और शिक्षकगण की वास्तविक झलकियां।</h2>
-            <p>
-              आपने जो images जोड़ी हैं, उन्हें अब layout का मुख्य हिस्सा बनाया गया
-              है ताकि परिवारों को विद्यालय का वास्तविक माहौल दिखाई दे।
-            </p>
+            <h2>प्रार्थना, कक्षा और विद्यालय के वास्तविक पल।</h2>
+            <p>विद्यालय का माहौल शब्दों से नहीं, अनुभव से समझ आता है।</p>
           </div>
 
           <div className="gallery-grid">
             {galleryMoments.map((item) => (
               <article key={item.src} className="gallery-card">
-                <img src={item.src} alt={item.alt} />
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="gallery-caption">
                   <h3>{item.title}</h3>
                 </div>
@@ -391,14 +493,19 @@ function App() {
         <section className="content-section warm-section">
           <div className="section-heading">
             <p className="section-kicker">शिक्षक और वातावरण</p>
-            <h2>विद्यालय परिवार की उपस्थिति अब वेबसाइट की पहचान का हिस्सा है।</h2>
+            <h2>समर्पित शिक्षक, शांत वातावरण और स्पष्ट अभिभावक संवाद।</h2>
           </div>
 
           <div className="faculty-layout">
             <div className="faculty-grid">
               {facultyShowcase.map((item) => (
                 <article key={item.src} className="faculty-card">
-                  <img src={item.src} alt={item.alt} />
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="faculty-copy">
                     <h3>{item.title}</h3>
                   </div>
@@ -408,12 +515,8 @@ function App() {
 
             <div className="text-panel">
               <p className="panel-label">हमारी प्राथमिकता</p>
-              <h3>छोटे शहर के परिवारों के लिए भरोसा सबसे महत्वपूर्ण है।</h3>
-              <p>
-                इसलिए UI को इस तरह बदला गया है कि website में वास्तविक school
-                photos, faculty presence, Hindi content और सीधे action buttons
-                सबसे पहले दिखें।
-              </p>
+              <h3>परिवारों के लिए भरोसा और स्पष्टता सबसे महत्वपूर्ण है।</h3>
+              <p>इसीलिए वेबसाइट में संपर्क, वातावरण और विद्यालय जीवन को सबसे आगे रखा गया है।</p>
             </div>
           </div>
         </section>
@@ -421,7 +524,7 @@ function App() {
         <section className="content-section notice-section">
           <div className="section-heading">
             <p className="section-kicker">प्रवेश और सूचना</p>
-            <h2>अब school notices और अभिभावक संवाद को भी layout में जगह दी गई है।</h2>
+            <h2>प्रवेश प्रक्रिया और नोटिस अब जल्दी समझ आते हैं।</h2>
           </div>
 
           <div className="notice-layout">
@@ -437,7 +540,12 @@ function App() {
             <div className="memo-grid">
               {noticeBoard.map((item) => (
                 <article key={item.src} className="memo-card">
-                  <img src={item.src} alt={item.alt} />
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="memo-caption">
                     <p>{item.title}</p>
                   </div>
@@ -451,12 +559,8 @@ function App() {
           <div className="contact-panel">
             <div className="section-heading left-aligned">
               <p className="section-kicker">संपर्क करें</p>
-              <h2>प्रवेश, समय या विद्यालय भ्रमण के लिए सीधे हमसे जुड़ें।</h2>
-              <p>
-                यदि आप अपने बच्चे के लिए हिंदी माध्यम विद्यालय खोज रहे हैं, तो
-                WhatsApp enquiry सबसे तेज तरीका है। चाहें तो सीधे फोन पर भी बात
-                कर सकते हैं।
-              </p>
+              <h2>प्रवेश या जानकारी के लिए सीधे विद्यालय से जुड़ें।</h2>
+              <p>WhatsApp सबसे तेज तरीका है। चाहें तो सीधे फोन पर भी बात कर सकते हैं।</p>
             </div>
 
             <div className="contact-actions">
@@ -466,7 +570,7 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                WhatsApp चैट खोलें
+                WhatsApp चैट
               </a>
               <a
                 className="secondary-button secondary-dark"
@@ -522,7 +626,7 @@ function App() {
               type="text"
               value={formData.interest}
               onChange={handleInputChange}
-              placeholder="प्रवेश, कक्षा, समय, विद्यालय भ्रमण"
+              placeholder="प्रवेश, समय, विद्यालय भ्रमण"
             />
 
             <label htmlFor="message">संदेश</label>
@@ -548,10 +652,11 @@ function App() {
           <h3>हिंदी माध्यम शिक्षा, संस्कार और अभिभावक विश्वास के लिए समर्पित।</h3>
         </div>
         <div className="footer-links">
-          <a href="#about">परिचय</a>
-          <a href="#academics">शैक्षणिक</a>
-          <a href="#gallery">विद्यालय जीवन</a>
-          <a href="#contact">संपर्क</a>
+          {navigationItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`}>
+              {item.label}
+            </a>
+          ))}
         </div>
         <p className="footer-note">
           &copy; 2026 {schoolName}, सुहाव, पथरिया, दमोह। सभी अधिकार सुरक्षित।

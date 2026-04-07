@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/saraswati-school-website/static/css/main.b47c3016.css",
-    "main.js": "/saraswati-school-website/static/js/main.1c735001.js",
+    "main.css": "/saraswati-school-website/static/css/main.f3879a94.css",
+    "main.js": "/saraswati-school-website/static/js/main.a4eb856d.js",
     "static/js/453.47d3fa0c.chunk.js": "/saraswati-school-website/static/js/453.47d3fa0c.chunk.js",
     "index.html": "/saraswati-school-website/index.html",
-    "main.b47c3016.css.map": "/saraswati-school-website/static/css/main.b47c3016.css.map",
-    "main.1c735001.js.map": "/saraswati-school-website/static/js/main.1c735001.js.map",
+    "main.f3879a94.css.map": "/saraswati-school-website/static/css/main.f3879a94.css.map",
+    "main.a4eb856d.js.map": "/saraswati-school-website/static/js/main.a4eb856d.js.map",
     "453.47d3fa0c.chunk.js.map": "/saraswati-school-website/static/js/453.47d3fa0c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.b47c3016.css",
-    "static/js/main.1c735001.js"
+    "static/css/main.f3879a94.css",
+    "static/js/main.a4eb856d.js"
   ]
 }
